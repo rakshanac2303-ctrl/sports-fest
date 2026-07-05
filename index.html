@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register for the annual College SportsFest event. Select your sport and get your virtual entry pass.">
+    <title>ATHLETA '26 | College SportsFest Event Portal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header / Responsive Navbar -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#login" class="brand-logo" id="brand-logo">
+                <span class="logo-icon"><i class="fa-solid fa-trophy"></i></span>
+                <span class="logo-text">ATHLETA <span class="logo-accent">'26</span></span>
+            </a>
+            
+            <nav class="navbar" id="app-navbar">
+                <ul class="nav-links">
+                    <li><a href="#login" class="nav-link active" id="nav-login"><i class="fa-solid fa-user-pen"></i> Register</a></li>
+                    <li><a href="#sports" class="nav-link disabled" id="nav-sports"><i class="fa-solid fa-gamepad"></i> Sports</a></li>
+                    <li><a href="#confirm" class="nav-link disabled" id="nav-confirm"><i class="fa-solid fa-ticket-simple"></i> Confirm</a></li>
+                    <li><a href="#success" class="nav-link disabled" id="nav-success"><i class="fa-solid fa-circle-check"></i> Success</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle light/dark theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+        <!-- SPA View Container -->
+        <div class="views-wrapper">
+            
+            <!-- SECTION 1: LOGIN & REGISTRATION DETAILS -->
+            <section id="login-section" class="view-section active">
+                <div class="section-container">
+                    <div class="hero-split">
+                        <div class="hero-content">
+                            <span class="badge badge-primary">Registration Now Open</span>
+                            <h1 class="hero-title">The Ultimate College Sports Arena Awaits!</h1>
+                            <p class="hero-subtitle">Step up, represent your alma mater, and write your name in the archives of collegiate sports glory. Join over 50+ colleges competing in 9 thrilling athletic categories.</p>
+                            
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-num">50+</span>
+                                    <span class="stat-label">Colleges</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-num">9</span>
+                                    <span class="stat-label">Categories</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-num">12K+</span>
+                                    <span class="stat-label">Athletes</span>
+                                </div>
+                            </div>
+
+                            <img src="images/sports_fest_hero.png" alt="ATHLETA Sports Banner" class="hero-img">
+                        </div>
+
+                        <div class="form-card-wrapper">
+                            <div class="glass-card form-card">
+                                <div class="card-header">
+                                    <h2>Enter Your Details</h2>
+                                    <p>Fill in the required information to begin registration</p>
+                                </div>
+                                
+                                <form id="registration-form" novalidate>
+                                    <div class="form-group">
+                                        <label for="user-name" class="form-label">Full Name</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-regular fa-user input-icon"></i>
+                                            <input type="text" id="user-name" class="form-input" placeholder="e.g. Alex Johnson" required minlength="3">
+                                            <span class="validation-badge"><i class="fa-solid fa-circle-check"></i></span>
+                                        </div>
+                                        <span class="error-msg" id="name-error">Name must be at least 3 characters.</span>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="college-name" class="form-label">College / University Name</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-graduation-cap input-icon"></i>
+                                            <input type="text" id="college-name" class="form-input" placeholder="e.g. Stanford University" required minlength="3">
+                                            <span class="validation-badge"><i class="fa-solid fa-circle-check"></i></span>
+                                        </div>
+                                        <span class="error-msg" id="college-error">College name must be at least 3 characters.</span>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email-id" class="form-label">Email Address</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-regular fa-envelope input-icon"></i>
+                                            <input type="email" id="email-id" class="form-input" placeholder="e.g. alex@college.edu" required>
+                                            <span class="validation-badge"><i class="fa-solid fa-circle-check"></i></span>
+                                        </div>
+                                        <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">
+                                        <span>Proceed to Sports Selection</span>
+                                        <i class="fa-solid fa-arrow-right-long btn-arrow"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: SPORTS SELECTION -->
+            <section id="sports-section" class="view-section">
+                <div class="section-container">
+                    <div class="section-header text-center">
+                        <span class="badge badge-accent">Step 2 of 4</span>
+                        <h2 class="section-title">Select Your Sporting Event</h2>
+                        <p class="section-subtitle text-center mx-auto">Choose the sport you want to compete in. Each student can register for one category only.</p>
+                        
+                        <div class="user-greeting-bar glass-card">
+                            <span class="greeting-text">Welcome, <strong id="greeting-username">Athlete</strong> from <strong id="greeting-college">College</strong>!</span>
+                            <button class="btn btn-sm btn-outline" id="btn-edit-details"><i class="fa-solid fa-user-pen"></i> Edit Info</button>
+                        </div>
+                    </div>
+
+                    <!-- Sports Cards Grid -->
+                    <div class="sports-grid" id="sports-grid-container">
+                        <!-- Card 1: Cricket -->
+                        <div class="sports-card glass-card" data-sport="Cricket" data-category="Team">
+                            <div class="card-media">
+                                <div class="sport-icon-holder cricket-glow"><i class="fa-solid fa-baseball-bat-ball"></i></div>
+                                <span class="sport-badge bg-team">Team Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Cricket</h3>
+                                <p class="sport-desc">T20 format tournament with knockout rounds. Max squad size of 15 members.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-users"></i> 11v11</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Main Oval</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Cricket</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Football -->
+                        <div class="sports-card glass-card" data-sport="Football" data-category="Team">
+                            <div class="card-media">
+                                <div class="sport-icon-holder football-glow"><i class="fa-solid fa-futbol"></i></div>
+                                <span class="sport-badge bg-team">Team Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Football</h3>
+                                <p class="sport-desc">Classic 11-a-side league format with playoff stages. Professional turf field.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-users"></i> 11v11</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Turf Arena</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Football</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Volleyball -->
+                        <div class="sports-card glass-card" data-sport="Volleyball" data-category="Team">
+                            <div class="card-media">
+                                <div class="sport-icon-holder volleyball-glow"><i class="fa-solid fa-volleyball"></i></div>
+                                <span class="sport-badge bg-team">Team Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Volleyball</h3>
+                                <p class="sport-desc">Fast-paced 6-a-side tournament. Best of 3 sets match format.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-users"></i> 6v6</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Outdoor Courts</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Volleyball</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Basketball -->
+                        <div class="sports-card glass-card" data-sport="Basketball" data-category="Team">
+                            <div class="card-media">
+                                <div class="sport-icon-holder basketball-glow"><i class="fa-solid fa-basketball"></i></div>
+                                <span class="sport-badge bg-team">Team Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Basketball</h3>
+                                <p class="sport-desc">Exciting indoor arena tournament. 10-minute quarters with official referees.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-users"></i> 5v5</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Indoor Stadium</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Basketball</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Badminton -->
+                        <div class="sports-card glass-card" data-sport="Badminton" data-category="Racket">
+                            <div class="card-media">
+                                <div class="sport-icon-holder badminton-glow">
+                                    <svg viewBox="0 0 512 512" fill="currentColor" class="custom-svg-icon" style="width: 28px; height: 28px;">
+                                        <path d="M439 123c-41-41-107-41-148 0L247 167c-5-5-12-8-19-8s-14 3-19 8L167 209c-5 5-8 12-8 19s3 14 8 19l24 24-95 95c-15-4-32-1-44 11L12 417c-16 16-16 42 0 58l25 25c16 16 42 16 58 0l40-40c12-12 15-29 11-44l95-95 24 24c5 5 12 8 19 8s14-3 19-8l42-42c5-5 8-12 8-19s-3-14-8-19l44-44c41 41 107 41 148 0 41-41 41-107 0-148zM196 228l28-28 12 12-28 28-12-12zm40 40l28-28 12 12-28 28-12-12zm-86 86l12-12 54 54-12 12-54-54zm236-189c-25 25-65 25-90 0s-25-65 0-90 65-25 90 0 25 65 0 90z"/>
+                                    </svg>
+                                </div>
+                                <span class="sport-badge bg-racket">Racket Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Badminton</h3>
+                                <p class="sport-desc">Singles and Doubles matches. High-grade indoor Yonex mats.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-user-group"></i> 1v1 / 2v2</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Sports Complex</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Badminton</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Athletics -->
+                        <div class="sports-card glass-card" data-sport="Athletics" data-category="Track">
+                            <div class="card-media">
+                                <div class="sport-icon-holder athletics-glow"><i class="fa-solid fa-person-running"></i></div>
+                                <span class="sport-badge bg-track">Track & Field</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Athletics</h3>
+                                <p class="sport-desc">100m, 200m, 400m sprints, relays, and long jump challenges.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-stopwatch"></i> Multiple events</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Olympic Track</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Athletics</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 7: Chess -->
+                        <div class="sports-card glass-card" data-sport="Chess" data-category="Mind">
+                            <div class="card-media">
+                                <div class="sport-icon-holder chess-glow"><i class="fa-solid fa-chess-knight"></i></div>
+                                <span class="sport-badge bg-mind">Mind Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Chess</h3>
+                                <p class="sport-desc">FIDE standard Swiss-system tournament. Blitz and Classical matches.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-brain"></i> 1v1</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Seminar Hall</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Chess</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 8: Table Tennis -->
+                        <div class="sports-card glass-card" data-sport="Table Tennis" data-category="Racket">
+                            <div class="card-media">
+                                <div class="sport-icon-holder tt-glow"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div>
+                                <span class="sport-badge bg-racket">Racket Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Table Tennis</h3>
+                                <p class="sport-desc">Singles tournament with standard ITTF rules. Stag tables and 3-star balls.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-user"></i> 1v1 Singles</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> TT Center</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Table Tennis</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 9: Kabaddi -->
+                        <div class="sports-card glass-card" data-sport="Kabaddi" data-category="Contact">
+                            <div class="card-media">
+                                <div class="sport-icon-holder kabaddi-glow">
+                                    <i class="fa-solid fa-people-arrows"></i>
+                                </div>
+                                <span class="sport-badge bg-contact">Contact Sport</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>Kabaddi</h3>
+                                <p class="sport-desc">Traditional high-intensity contact sport. Professional sand mat arena.</p>
+                                <div class="sport-meta">
+                                    <span><i class="fa-solid fa-users"></i> 7v7</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Main Sand Pit</span>
+                                </div>
+                                <button class="btn btn-secondary btn-block btn-select-sport">
+                                    <span>Register for Kabaddi</span>
+                                    <i class="fa-solid fa-circle-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: REGISTRATION CONFIRMATION -->
+            <section id="confirm-section" class="view-section">
+                <div class="section-container">
+                    <div class="section-header text-center">
+                        <span class="badge badge-accent">Step 3 of 4</span>
+                        <h2 class="section-title">Verify Registration Details</h2>
+                        <p class="section-subtitle text-center mx-auto">Please review your profile details and selected event before completing your registration.</p>
+                    </div>
+
+                    <div class="confirm-grid">
+                        <div class="details-receipt-wrapper">
+                            <!-- Receipt Badge Visual -->
+                            <div class="glass-card receipt-card">
+                                <div class="receipt-header">
+                                    <div class="receipt-header-branding">
+                                        <i class="fa-solid fa-trophy brand-badge-icon"></i>
+                                        <span>ATHLETA '26 ENTRY PASS PREVIEW</span>
+                                    </div>
+                                    <div class="status-indicator">PENDING CONFIRMATION</div>
+                                </div>
+                                
+                                <div class="receipt-divider">
+                                    <div class="cut-circle circle-left"></div>
+                                    <div class="dashed-line"></div>
+                                    <div class="cut-circle circle-right"></div>
+                                </div>
+                                
+                                <div class="receipt-body">
+                                    <div class="receipt-row">
+                                        <span class="row-label"><i class="fa-solid fa-user-tag"></i> Participant Name</span>
+                                        <span class="row-val" id="confirm-name">-</span>
+                                    </div>
+                                    
+                                    <div class="receipt-row">
+                                        <span class="row-label"><i class="fa-solid fa-university"></i> Institution</span>
+                                        <span class="row-val" id="confirm-college">-</span>
+                                    </div>
+                                    
+                                    <div class="receipt-row">
+                                        <span class="row-label"><i class="fa-solid fa-envelope"></i> Email Contact</span>
+                                        <span class="row-val" id="confirm-email">-</span>
+                                    </div>
+
+                                    <div class="receipt-row">
+                                        <span class="row-label"><i class="fa-solid fa-medal"></i> Selected Discipline</span>
+                                        <span class="row-val highlight-sport" id="confirm-sport">-</span>
+                                    </div>
+                                    
+                                    <div class="receipt-row">
+                                        <span class="row-label"><i class="fa-solid fa-calendar-day"></i> Event Dates</span>
+                                        <span class="row-val">October 12 - 16, 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="confirmation-actions-card glass-card">
+                            <h3>Consent & Guidelines</h3>
+                            <p class="guidelines-text">
+                                By completing this registration, you acknowledge that you are physically fit to participate in the selected event and agree to follow the standard inter-collegiate rules and regulations of ATHLETA '26.
+                            </p>
+                            
+                            <form id="confirmation-form" class="mt-4" novalidate>
+                                <div class="terms-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="terms-checkbox" required>
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">I certify that I am a bonafide student of my college and the details provided above are true.</span>
+                                    </label>
+                                    <span class="error-msg text-left" id="terms-error">You must accept the terms to proceed.</span>
+                                </div>
+
+                                <div class="action-buttons">
+                                    <button type="button" class="btn btn-outline" id="btn-back-to-sports">
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                        <span>Change Sport</span>
+                                    </button>
+                                    
+                                    <button type="submit" class="btn btn-primary" id="btn-confirm-submit">
+                                        <span>Confirm Registration</span>
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: SUCCESS PAGE -->
+            <section id="success-section" class="view-section">
+                <div class="section-container text-center">
+                    <canvas id="confetti-canvas"></canvas>
+
+                    <div class="success-animation">
+                        <div class="checkmark-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 class="success-title">Registration Successful!</h2>
+                    <p class="success-subtitle mx-auto">You're officially registered for ATHLETA '26. Your dynamic e-ticket has been generated below.</p>
+
+                    <!-- Beautiful Ticket Card -->
+                    <div class="ticket-card-container">
+                        <div class="ticket-card" id="printable-ticket">
+                            <div class="ticket-side-left">
+                                <div class="ticket-watermark"><i class="fa-solid fa-trophy"></i></div>
+                                
+                                <div class="ticket-main-header">
+                                    <div class="ticket-branding">
+                                        <i class="fa-solid fa-trophy"></i>
+                                        <span>ATHLETA '26</span>
+                                    </div>
+                                    <span class="ticket-type-badge" id="ticket-sport-badge">-</span>
+                                </div>
+
+                                <div class="ticket-details-grid">
+                                    <div class="ticket-detail">
+                                        <span class="ticket-label">ATHLETE</span>
+                                        <span class="ticket-value" id="ticket-name">-</span>
+                                    </div>
+                                    
+                                    <div class="ticket-detail">
+                                        <span class="ticket-label">COLLEGE</span>
+                                        <span class="ticket-value" id="ticket-college">-</span>
+                                    </div>
+                                    
+                                    <div class="ticket-detail">
+                                        <span class="ticket-label">REGISTRATION ID</span>
+                                        <span class="ticket-value highlight-id" id="ticket-id">-</span>
+                                    </div>
+                                    
+                                    <div class="ticket-detail">
+                                        <span class="ticket-label">CONTACT EMAIL</span>
+                                        <span class="ticket-value" id="ticket-email">-</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="ticket-footer-msg">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <span>Please present this e-ticket with your college ID card at the registration desk.</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-stub-divider">
+                                <div class="stub-notch notch-top"></div>
+                                <div class="stub-line"></div>
+                                <div class="stub-notch notch-bottom"></div>
+                            </div>
+
+                            <div class="ticket-side-right">
+                                <div class="stub-header">ENTRY PASS</div>
+                                <div class="qr-code-placeholder">
+                                    <div class="qr-border qr-tl"></div>
+                                    <div class="qr-border qr-tr"></div>
+                                    <div class="qr-border qr-bl"></div>
+                                    <div class="qr-border qr-br"></div>
+                                    <div class="qr-dots-pattern" id="ticket-qr-pattern"></div>
+                                </div>
+                                <div class="stub-id" id="ticket-stub-id">ID: SF-XXXX</div>
+                                <div class="barcode-visual">
+                                    <div class="bar-line"></div>
+                                    <div class="bar-line w-2"></div>
+                                    <div class="bar-line"></div>
+                                    <div class="bar-line w-3"></div>
+                                    <div class="bar-line w-1"></div>
+                                    <div class="bar-line w-2"></div>
+                                    <div class="bar-line"></div>
+                                    <div class="bar-line w-3"></div>
+                                    <div class="bar-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-buttons">
+                        <button class="btn btn-outline" id="btn-print-ticket">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Print / Save E-Ticket</span>
+                        </button>
+                        
+                        <button class="btn btn-primary" id="btn-new-registration">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>New Registration</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p>&copy; 2026 ATHLETA SportsFest Committee. All rights reserved.</p>
+                <p class="footer-subtext">Designed for the ultimate collegiate competition.</p>
+            </div>
+            
+            <div class="footer-socials">
+                <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-icon" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
